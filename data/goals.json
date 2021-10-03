@@ -1,0 +1,20 @@
+[
+  {
+    "id": "goal-001",
+    "title": "Read Async Patterns",
+    "description": "Finish the async utilities chapter and sketch notes on event loops.",
+    "targetDate": "2021-10-15",
+    "progress": 0.3,
+    "tags": ["reading", "javascript"],
+    "nightlyFocus": "Summarize coroutine states"
+  },
+  {
+    "id": "goal-002",
+    "title": "Prototype wallet watchlist",
+    "description": "Sketch a lightweight wallet monitor that hits public collectors' feeds.",
+    "targetDate": "2021-11-05",
+    "progress": 0.1,
+    "tags": ["wallet", "web3"],
+    "nightlyFocus": "Draft data schema for fetch results"
+  }
+]

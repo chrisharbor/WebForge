@@ -1,0 +1,10 @@
+# NightShift Notifier ignores
+# keep working tree clean
+node_modules/
+dist/
+.DS_Store
+AGENTS.md
+.env
+*.log
+coverage/
+tmp/
