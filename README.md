@@ -12,6 +12,10 @@ NightShift Notifier is a personal productivity kit for late-night learners who b
 - Easy JSON storage so the tool can run without a server.
 - Simple utilities around `node-fetch`/`axios` for toy wallet polling.
 
+## Planning
+- `planner.ts` bundles nightly checklists so the busiest nights feel guided.
+- Each plan reflects your most unfinished goals plus tag-based checkpoints.
+
 ## Roadmap
 1. Initial project scaffolding with docs and a goals store.
 2. Core data layer for goals + command helpers.
