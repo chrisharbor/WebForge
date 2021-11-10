@@ -1,0 +1,22 @@
+import { readGoals } from '../src/goalStore';
+import { buildNightPlan } from '../src/planner';
+import { focusCalls, nightlyReview } from '../src/notifier';
+
+async function main() {
+  const goals = await readGoals();
+  console.log('Nightly review:');
+  nightlyReview(goals).forEach((line) => console.log(line));
+  const plan = buildNightPlan(goals);
+  console.log('\nPlan for tonight:');
+  plan.forEach(({ milestone, tasks }) => {
+    console.log(`- ${milestone}`);
+    tasks.forEach((task) => console.log(`  * ${task}`));
+  });
+  console.log('\nFocus callouts:');
+  focusCalls(goals).forEach((line) => console.log(`> ${line}`));
+}
+
+main().catch((error) => {
+  console.error('Nightly runner failed:', error);
+  process.exit(1);
+});
