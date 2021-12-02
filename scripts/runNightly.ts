@@ -1,6 +1,7 @@
 import { readGoals } from '../src/goalStore';
 import { buildNightPlan } from '../src/planner';
 import { focusCalls, nightlyReview } from '../src/notifier';
+import { computeDueSoon, formatProgress } from '../src/utils';
 
 async function main() {
   const goals = await readGoals();
@@ -14,6 +15,12 @@ async function main() {
   });
   console.log('\nFocus callouts:');
   focusCalls(goals).forEach((line) => console.log(`> ${line}`));
+
+  const dueSoon = computeDueSoon(goals);
+  if (dueSoon.length) {
+    console.log('\nDue soon (next 10 days):');
+    dueSoon.forEach((goal) => console.log(`  * ${formatProgress(goal)} (due ${goal.targetDate})`));
+  }
 }
 
 main().catch((error) => {
