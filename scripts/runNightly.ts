@@ -3,30 +3,36 @@ import { buildNightPlan } from '../src/planner';
 import { focusCalls, nightlyReview } from '../src/notifier';
 import { computeDueSoon, formatProgress } from '../src/utils';
 import { summarizeProgress } from '../src/insights';
+import { info, error } from '../src/logger';
 
 async function main() {
   const goals = await readGoals();
-  console.log('Nightly review:');
+  console.log('');
+  info('Nightly review:');
   nightlyReview(goals).forEach((line) => console.log(line));
+  console.log('');
+  info('Plan for tonight:');
   const plan = buildNightPlan(goals);
-  console.log('\nPlan for tonight:');
   plan.forEach(({ milestone, tasks }) => {
     console.log(`- ${milestone}`);
     tasks.forEach((task) => console.log(`  * ${task}`));
   });
-  console.log('\nFocus callouts:');
+  console.log('');
+  info('Focus callouts:');
   focusCalls(goals).forEach((line) => console.log(`> ${line}`));
 
   const dueSoon = computeDueSoon(goals);
   if (dueSoon.length) {
-    console.log('\nDue soon (next 10 days):');
+    console.log('');
+    info('Due soon (next 10 days):');
     dueSoon.forEach((goal) => console.log(`  * ${formatProgress(goal)} (due ${goal.targetDate})`));
   }
-  console.log('\nInsights:');
+  console.log('');
+  info('Insights:');
   console.log(`  * ${summarizeProgress(goals)}`);
 }
 
-main().catch((error) => {
-  console.error('Nightly runner failed:', error);
+main().catch((runnerError) => {
+  error(`Nightly runner failed: ${runnerError}`);
   process.exit(1);
 });

@@ -1,4 +1,5 @@
 import { addGoal, Goal } from '../src/goalStore';
+import { info, error } from '../src/logger';
 
 const bonusGoal: Goal = {
   id: 'goal-003',
@@ -11,12 +12,12 @@ const bonusGoal: Goal = {
 };
 
 async function main() {
-  console.log('Seeding an extra goal...');
+  info('Seeding an extra goal...');
   try {
     await addGoal(bonusGoal);
-    console.log('Seed completed.');
-  } catch (error) {
-    console.error('Seed failed:', error);
+    info('Seed completed.');
+  } catch (seedError) {
+    error(`Seed failed: ${seedError}`);
     process.exit(1);
   }
 }
