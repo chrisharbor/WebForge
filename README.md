@@ -22,3 +22,9 @@ NightShift Notifier is a personal productivity kit for late-night learners who b
 3. Notification workflow for nightly check-ins.
 4. Optional wallet observer that hits public APIs for NFT drops.
 5. Supporting scripts (seed data, handy CLI helpers.
+
+## Scripts & helpers
+- `npm run dev` boots the CLI through `ts-node` for quick iteration.
+- `npm run test` runs the lightweight goal-store smoke check inside `tests/`.
+- `npx ts-node scripts/runNightly.ts` ties together goals, planner, and insights for a nightly digest.
+- `npx ts-node scripts/watchWallets.ts` polls configured wallets and surfaces friendly drops.
